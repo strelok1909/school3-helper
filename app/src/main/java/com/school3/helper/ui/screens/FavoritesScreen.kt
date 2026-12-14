@@ -23,7 +23,7 @@ fun FavoritesScreen(
     favorites: Set<String>,
     onToggleFavorite: (String) -> Unit
 ) {
-    val allCards = remember(favorites) { MathKnowledge.cards + RussianKnowledge.cards }
+    val allCards = MathKnowledge.cards + RussianKnowledge.cards
     val favCards = allCards.filter { it.id in favorites }
 
     Scaffold(

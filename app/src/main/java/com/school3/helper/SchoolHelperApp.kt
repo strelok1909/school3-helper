@@ -1,5 +1,7 @@
 package com.school3.helper
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Calculate
@@ -9,7 +11,6 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -38,55 +39,54 @@ fun SchoolHelperApp() {
     var selectedTab by remember { mutableIntStateOf(0) }
 
     School3HelperTheme {
-        Scaffold(
-            bottomBar = {
-                NavigationBar {
-                    NavigationBarItem(
-                        selected = selectedTab == 0,
-                        onClick = { selectedTab = 0 },
-                        icon = { Icon(Icons.Filled.Calculate, contentDescription = "Математика") },
-                        label = { Text("Математика") }
-                    )
-                    NavigationBarItem(
-                        selected = selectedTab == 1,
-                        onClick = { selectedTab = 1 },
-                        icon = { Icon(Icons.Filled.MenuBook, contentDescription = "Русский") },
-                        label = { Text("Русский") }
-                    )
-                    NavigationBarItem(
-                        selected = selectedTab == 2,
-                        onClick = { selectedTab = 2 },
-                        icon = { Icon(Icons.Filled.Search, contentDescription = "Поиск") },
-                        label = { Text("Поиск") }
-                    )
-                    NavigationBarItem(
-                        selected = selectedTab == 3,
-                        onClick = { selectedTab = 3 },
-                        icon = { Icon(Icons.Filled.Star, contentDescription = "Избранное") },
-                        label = { Text("Избранное") }
-                    )
-                }
-            }
-        ) { innerPadding ->
+        Column(modifier = Modifier.fillMaxSize()) {
             val toggle: (String) -> Unit = { id ->
                 scope.launch { store.toggle(id) }
             }
-            when (selectedTab) {
-                0 -> MathScreen(
-                    favorites = favorites,
-                    onToggleFavorite = toggle
+            androidx.compose.foundation.layout.Box(modifier = Modifier.weight(1f)) {
+                when (selectedTab) {
+                    0 -> MathScreen(
+                        favorites = favorites,
+                        onToggleFavorite = toggle
+                    )
+                    1 -> RussianScreen(
+                        favorites = favorites,
+                        onToggleFavorite = toggle
+                    )
+                    2 -> SearchScreen(
+                        favorites = favorites,
+                        onToggleFavorite = toggle
+                    )
+                    else -> FavoritesScreen(
+                        favorites = favorites,
+                        onToggleFavorite = toggle
+                    )
+                }
+            }
+            NavigationBar {
+                NavigationBarItem(
+                    selected = selectedTab == 0,
+                    onClick = { selectedTab = 0 },
+                    icon = { Icon(Icons.Filled.Calculate, contentDescription = "Математика") },
+                    label = { Text("Математика") }
                 )
-                1 -> RussianScreen(
-                    favorites = favorites,
-                    onToggleFavorite = toggle
+                NavigationBarItem(
+                    selected = selectedTab == 1,
+                    onClick = { selectedTab = 1 },
+                    icon = { Icon(Icons.Filled.MenuBook, contentDescription = "Русский") },
+                    label = { Text("Русский") }
                 )
-                2 -> SearchScreen(
-                    favorites = favorites,
-                    onToggleFavorite = toggle
+                NavigationBarItem(
+                    selected = selectedTab == 2,
+                    onClick = { selectedTab = 2 },
+                    icon = { Icon(Icons.Filled.Search, contentDescription = "Поиск") },
+                    label = { Text("Поиск") }
                 )
-                else -> FavoritesScreen(
-                    favorites = favorites,
-                    onToggleFavorite = toggle
+                NavigationBarItem(
+                    selected = selectedTab == 3,
+                    onClick = { selectedTab = 3 },
+                    icon = { Icon(Icons.Filled.Star, contentDescription = "Избранное") },
+                    label = { Text("Избранное") }
                 )
             }
         }
